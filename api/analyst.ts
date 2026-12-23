@@ -203,7 +203,8 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
           generationConfig: {
             temperature: 0.2,
-            maxOutputTokens: 4000,
+            maxOutputTokens: 2000,
+            thinkingConfig: { thinkingBudget: 0 },
             responseMimeType: 'application/json',
             responseJsonSchema: {
               type: 'object',
