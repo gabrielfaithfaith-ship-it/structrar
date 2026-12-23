@@ -6,7 +6,7 @@ const principles = [
   { icon: FileSearch, title: 'Evidence before confidence', text: 'A number is shown with its source. Low-confidence extractions and missing values stay visible instead of being quietly filled in.' },
   { icon: Scale, title: 'Separate facts from judgement', text: 'Application code performs arithmetic. People decide what a finding means and what action to take.' },
   { icon: Layers3, title: 'Nigeria first, not Lagos only', text: 'Naira amounts, city and state fields, and distinct construction record types reflect Nigerian projects without hard-coding one market.' },
-  { icon: LockKeyhole, title: 'No gatekeeping', text: 'The free workspace does not ask for an account. A useful first answer should not depend on a sign-in form.' },
+  { icon: LockKeyhole, title: 'Direct access', text: 'The workspace is available without registration so a first review can start immediately.' },
 ]
 
 const architecture = [
@@ -43,7 +43,7 @@ export function About() {
               We begin with residential construction in Nigeria because the documents, units and currency are concrete. The product model keeps state, city, quantity, unit and source reference explicit, so the approach can extend to other places without pretending every market is the same.
             </p>
             <p>
-              The workspace is deliberately free to open. Someone reviewing one BOQ should be able to see a useful answer without creating an account or waiting for a sales conversation. Tailored arrangements are discussed separately, through the contact page, once the need is clearer.
+              Someone reviewing a single BOQ should be able to reach a useful first answer quickly. Tailored arrangements are discussed separately through the contact page when the scope is clearer.
             </p>
           </div>
         </div>
@@ -116,7 +116,7 @@ export function About() {
           <div>
             <p className="section-label">See it in use</p>
             <h2>Open a project and review the evidence trail.</h2>
-            <p>No account is needed. You can export your work before leaving the session.</p>
+            <p>You can export your work before leaving the session.</p>
           </div>
           <div className="cta-actions">
             <Link to="/workspace" className="btn btn-on-dark">Start analysing</Link>

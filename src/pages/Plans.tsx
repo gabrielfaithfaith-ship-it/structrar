@@ -45,7 +45,7 @@ export function Plans() {
               <p className="section-label">Free workspace</p>
               <h2 className="section-heading">Useful from the first document.</h2>
             </div>
-            <p className="section-lead">No sign-in, no card, no trial countdown. You can open a project, review records and export your work while it is still in the browser session.</p>
+            <p className="section-lead">Open a project, review records and export your work from the workspace.</p>
           </div>
           <div className="free-grid">
             {freeItems.map(({ icon: Icon, title, text }) => (
@@ -94,7 +94,7 @@ export function Plans() {
                 <tr><th scope="col">Area</th><th scope="col">Free workspace</th><th scope="col">Tailored discussion</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Access</th><td>Open, no account</td><td>Team and project capacity</td></tr>
+                <tr><th scope="row">Access</th><td>Workspace access</td><td>Team and project capacity</td></tr>
                 <tr><th scope="row">Document sources</th><td>CSV, TSV, TXT, JSON in browser</td><td>PDF, spreadsheet and image extraction via a configured service</td></tr>
                 <tr><th scope="row">Analysis</th><td>Deterministic BOQ, quotation and spend checks</td><td>Additional record types and review workflows</td></tr>
                 <tr><th scope="row">AI analyst</th><td>Local analyst over current workspace records</td><td>Server-side Gemini endpoint, configured without exposing a key</td></tr>
@@ -113,7 +113,7 @@ export function Plans() {
             <h2 className="section-heading">Clear answers before you commit time.</h2>
           </div>
           <div className="faq-list">
-            <article><h3>Do I need to register?</h3><p>No. The workspace is free to open and use without an account, sign-in or email address.</p></article>
+            <article><h3>Do I need to register?</h3><p>No. The workspace is available without registration.</p></article>
             <article><h3>Where are prices listed?</h3><p>They are not. Tailored access depends on the work involved, so it is discussed through the contact page instead of invented here.</p></article>
             <article><h3>What happens to my records?</h3><p>In this build, project records stay in the current browser session. Optional server-side services are only used if a deployment configures them.</p></article>
             <article><h3>Can I keep my work?</h3><p>Yes. Use the report tab to export structured data and findings before you close the tab.</p></article>

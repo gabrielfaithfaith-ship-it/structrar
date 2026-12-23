@@ -53,7 +53,7 @@ export function Platform() {
         </div>
       </section>
 
-      <section className="cta-band ambient-cta"><div className="container cta-inner"><div><p className="section-label">Next step</p><h2>Analyse a project with the records you have.</h2><p>No sign-in. No invented sample project. Start with your own document or open the clearly labelled illustrative case.</p></div><Link to="/workspace" className="btn btn-on-dark">Start analysing <ArrowRight size={16} className="btn-arrow" /></Link></div></section>
+      <section className="cta-band ambient-cta"><div className="container cta-inner"><div><p className="section-label">Next step</p><h2>Analyse a project with the records you have.</h2><p>Start with your own document or open the clearly labelled illustrative case.</p></div><Link to="/workspace" className="btn btn-on-dark">Start analysing <ArrowRight size={16} className="btn-arrow" /></Link></div></section>
     </div>
   )
 }

@@ -9,7 +9,7 @@ export function Privacy() {
           <p className="section-label">Privacy</p>
           <h1 className="page-title">What this build does with your project information.</h1>
           <p className="section-lead">
-            Structrar's current release is browser-first. There is no account system or project database, and the workspace does not send your records anywhere unless a deployment explicitly configures a server-side service.
+            Structrar's current release is browser-first. There is no account system or project database, and the workspace does not send your records anywhere unless a deployment explicitly configures a server-side service. Contact messages are sent to Structrar support through a server-side email service when you submit the contact form.
           </p>
         </div>
       </section>
@@ -35,7 +35,7 @@ export function Privacy() {
                 Project context, BOQ lines, quotations, transactions, findings and workspace notes are entered by you or read from files you choose. The application uses them to calculate totals, group comparable items, generate review flags and answer questions in the workspace.
               </p>
               <p>
-                The free workspace does not require your name, email address or account details. The contact page is separate: any message you prepare there is only sent if you choose to use your own email client.
+                The workspace does not require account registration. When you use the contact form, the details you submit (name, email address, organisation, subject and message) are sent to Structrar support so we can respond.
               </p>
             </section>
 
@@ -85,7 +85,7 @@ export function Privacy() {
                 <li>Avoid entering sensitive personal or financial details that are not needed for the review.</li>
               </ul>
               <p>
-                Questions about this policy can be raised through the <Link to="/contact">contact page</Link>.
+                Questions about this policy can be sent to <a href={`mailto:${'support@structrar.com'}`}>support@structrar.com</a> or through the <Link to="/contact">contact page</Link>.
               </p>
             </section>
           </div>

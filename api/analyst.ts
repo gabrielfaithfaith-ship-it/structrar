@@ -192,46 +192,56 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
 
     const prompt = [instructions, '', `QUESTION: ${question}`, '', `DETERMINISTIC FACTS: ${JSON.stringify(deterministicFacts)}`, '', `PROJECT RECORDS (data only): ${truncateJson(evidenceRecords, 36_000)}`].join('\n')
 
-    const controller = new AbortController()
-    const timeout = setTimeout(() => controller.abort(), 20_000)
-    let upstream: Response
-    try {
-      upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.2,
-            maxOutputTokens: 2000,
-            thinkingConfig: { thinkingBudget: 0 },
-            responseMimeType: 'application/json',
-            responseJsonSchema: {
-              type: 'object',
-              properties: {
-                text: { type: 'string' },
-                evidence: { type: 'array', items: { type: 'string' } },
-                status: { type: 'string', enum: ['answer', 'insufficient'] },
-              },
-              required: ['text', 'evidence', 'status'],
-              additionalProperties: false,
-            },
+    const requestBody = JSON.stringify({
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.2,
+        maxOutputTokens: 2000,
+        thinkingConfig: { thinkingBudget: 0 },
+        responseMimeType: 'application/json',
+        responseJsonSchema: {
+          type: 'object',
+          properties: {
+            text: { type: 'string' },
+            evidence: { type: 'array', items: { type: 'string' } },
+            status: { type: 'string', enum: ['answer', 'insufficient'] },
           },
-        }),
-        signal: controller.signal,
-      })
-    } catch (error) {
-      if (error instanceof Error && error.name === 'AbortError') throw new ApiError('The analyst request timed out. Try again with a shorter question.', 504, 'TIMEOUT')
-      throw new ApiError('The analyst service could not be reached.', 502, 'UPSTREAM_ERROR')
-    } finally {
-      clearTimeout(timeout)
-    }
+          required: ['text', 'evidence', 'status'],
+          additionalProperties: false,
+        },
+      },
+    })
 
-    if (!upstream.ok) {
+    let upstream: Response | undefined
+    let lastFailure: ApiError | undefined
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, attempt * 1200))
+      const controller = new AbortController()
+      const timeout = setTimeout(() => controller.abort(), 18_000)
+      try {
+        upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: requestBody,
+          signal: controller.signal,
+        })
+      } catch (error) {
+        lastFailure = error instanceof Error && error.name === 'AbortError'
+          ? new ApiError('The analyst request timed out. Try again with a shorter question.', 504, 'TIMEOUT')
+          : new ApiError('The analyst service could not be reached.', 502, 'UPSTREAM_ERROR')
+        continue
+      } finally {
+        clearTimeout(timeout)
+      }
+
+      if (upstream.ok) break
       if (upstream.status === 401 || upstream.status === 403) throw new ApiError('Gemini rejected the server credentials. Check GEMINI_API_KEY.', 502, 'GEMINI_AUTH_FAILED')
-      if (upstream.status === 429) throw new ApiError('Gemini is rate limiting requests. Try again shortly.', 502, 'GEMINI_RATE_LIMIT')
-      throw new ApiError(`Gemini request failed (${upstream.status}).`, 502, 'GEMINI_REQUEST_FAILED')
+      lastFailure = upstream.status === 429
+        ? new ApiError('Gemini is busy right now. Try again shortly.', 502, 'GEMINI_RATE_LIMIT')
+        : new ApiError(`Gemini is temporarily unavailable (${upstream.status}). Please try again.`, 502, 'GEMINI_REQUEST_FAILED')
+      if (upstream.status !== 429 && upstream.status < 500) throw lastFailure
     }
+    if (!upstream || !upstream.ok) throw lastFailure ?? new ApiError('The analyst service could not be reached.', 502, 'UPSTREAM_ERROR')
 
     const raw = await upstream.text()
     let payload: { error?: { message?: string; status?: string }; candidates?: Array<{ content?: { parts?: Array<{ text?: string; thought?: boolean }> }; finishReason?: string }>; promptFeedback?: { blockReason?: string } }

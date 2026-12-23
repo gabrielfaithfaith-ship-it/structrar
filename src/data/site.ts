@@ -1,7 +1,7 @@
 ﻿export const brand = {
   name: 'Structrar',
   tagline: 'Construction intelligence, grounded in evidence.',
-  contactEmail: (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || '',
+  contactEmail: 'support@structrar.com',
 }
 
 export const navItems = [

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+﻿import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle, ArrowRight, Building2, CheckCircle2, CircleDollarSign, ClipboardList,
   Download, FileSpreadsheet, FileText, FolderOpen, Layers3, Loader2, MessageSquareText,
@@ -90,7 +90,7 @@ export function Workspace() {
       <div className="workspace-topline">
         <div className="container-wide workspace-topline-inner">
           <div>
-            <p className="meta-label">Free workspace · no account required</p>
+            <p className="meta-label">Project workspace</p>
             <p className="workspace-data-note">Records stay in this browser tab for the current session. Export before closing.</p>
           </div>
           <div className="workspace-topline-actions">
@@ -107,7 +107,7 @@ export function Workspace() {
             <div>
               <p className="rail-label">Current project</p>
               <p className="rail-project-name">{state.project.name}</p>
-              <p className="rail-project-meta">{state.project.location} · {state.project.stage}</p>
+              <p className="rail-project-meta">{state.project.location} Â· {state.project.stage}</p>
             </div>
           </div>
           <nav className="rail-nav">
@@ -149,11 +149,11 @@ function ProjectSetup({ onCreate, onIllustrative, notice, onDismissNotice }: { o
     <div className="setup-page ambient-hero">
       <div className="container setup-grid">
         <div className="setup-copy">
-          <p className="section-label">Free project workspace</p>
+          <p className="section-label">Project workspace</p>
           <h1>Start with what you already know.</h1>
           <p className="section-lead">Create a project with the details available to you. Unknown fields can stay blank. Your records are analysed only from the evidence you provide.</p>
           <div className="setup-principles">
-            <div><ShieldCheck size={18} /><span>No account, sign-in or email required.</span></div>
+            <div><ShieldCheck size={18} /><span>Start a review directly in the workspace.</span></div>
             <div><FileText size={18} /><span>Upload documents or enter records manually.</span></div>
             <div><AlertTriangle size={18} /><span>Uncertain values are flagged, never guessed.</span></div>
           </div>
@@ -177,7 +177,7 @@ function ProjectSetup({ onCreate, onIllustrative, notice, onDismissNotice }: { o
           </div>
           <div className="setup-fields">
             <Field label="Project name" required>
-              <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g. 3-bedroom bungalow — Okafor residence" />
+              <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g. 3-bedroom bungalow â€” Okafor residence" />
             </Field>
             <Field label="City or town" required>
               <input value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder="e.g. Enugu, Enugu State" />
@@ -195,7 +195,7 @@ function ProjectSetup({ onCreate, onIllustrative, notice, onDismissNotice }: { o
                 <option>Planning</option><option>Costing</option><option>Procurement</option><option>Construction</option>
               </select>
             </Field>
-            <Field label="Budget (₦)" hint="Leave blank if none set">
+            <Field label="Budget (â‚¦)" hint="Leave blank if none set">
               <input inputMode="numeric" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} placeholder="e.g. 65000000" />
             </Field>
           </div>
@@ -231,7 +231,7 @@ function Overview({ state, estimate, actual, committed, findings, onOpen }: {
         <div>
           <p className="meta-label">Project overview</p>
           <h1>{state.project?.name}</h1>
-          <p>{state.project?.location}{state.project?.state ? `, ${state.project.state}` : ''} · {state.project?.buildingType} · {state.project?.stage}</p>
+          <p>{state.project?.location}{state.project?.state ? `, ${state.project.state}` : ''} Â· {state.project?.buildingType} Â· {state.project?.stage}</p>
         </div>
         {state.illustrative && <span className="status-pill info">Illustrative case</span>}
       </header>
@@ -335,7 +335,7 @@ function DocumentRow({ doc, onRemove }: { doc: ImportedDocument; onRemove: () =>
         <span className="doc-icon"><FileText size={18} /></span>
         <div>
           <p className="doc-name">{doc.name}</p>
-          <p className="doc-meta">{doc.type} · {(doc.size / 1024).toFixed(0)} KB · {new Date(doc.addedAt).toLocaleDateString('en-GB')}</p>
+          <p className="doc-meta">{doc.type} Â· {(doc.size / 1024).toFixed(0)} KB Â· {new Date(doc.addedAt).toLocaleDateString('en-GB')}</p>
         </div>
       </div>
       <div className="document-status">
@@ -368,7 +368,7 @@ function BOQPanel({ items, onChange, project }: { items: BOQItem[]; onChange: (i
       {items.length ? (
         <div className="data-table-wrap table-card">
           <table className="data-table">
-            <thead><tr><th>Section</th><th>Description</th><th>Qty</th><th>Unit</th><th>Rate (₦)</th><th>Amount (₦)</th><th>Source / confidence</th><th aria-label="Remove" /></tr></thead>
+            <thead><tr><th>Section</th><th>Description</th><th>Qty</th><th>Unit</th><th>Rate (â‚¦)</th><th>Amount (â‚¦)</th><th>Source / confidence</th><th aria-label="Remove" /></tr></thead>
             <tbody>
               {items.map((item) => {
                 const calc = item.quantity != null && item.rate != null ? item.quantity * item.rate : null
@@ -423,7 +423,7 @@ function QuotesPanel({ quotes, onChange }: { quotes: QuoteItem[]; onChange: (quo
                 <td><input className="cell-input num-cell" inputMode="decimal" value={q.unitRate} onChange={(e) => updateQuote(q.id, { unitRate: parseNumber(e.target.value) ?? 0 })} aria-label="Unit rate" /></td>
                 <td><input className="cell-input num-cell" inputMode="decimal" value={q.delivery} onChange={(e) => updateQuote(q.id, { delivery: parseNumber(e.target.value) ?? 0 })} aria-label="Delivery" /></td>
                 <td><input className="cell-input num-cell" inputMode="decimal" value={q.total} onChange={(e) => updateQuote(q.id, { total: parseNumber(e.target.value) ?? 0 })} aria-label="Total" />{q.id === sorted[0].id && list.length > 1 && <span className="cell-good">Lowest landed total</span>}</td>
-                <td><span className="source-cell">{q.source}</span><span className="source-cell">{q.date} · valid {q.validity || 'not stated'}</span></td>
+                <td><span className="source-cell">{q.source}</span><span className="source-cell">{q.date} Â· valid {q.validity || 'not stated'}</span></td>
                 <td><button className="icon-btn" onClick={() => onChange(quotes.filter((item) => item.id !== q.id))} aria-label={`Remove ${q.supplier || 'quotation'}`}><Trash2 size={15} /></button></td>
               </tr>)}</tbody>
             </table></div>
@@ -480,7 +480,7 @@ function SpendPanel({ transactions, onChange, budget, estimate }: { transactions
                 value={tx.paidAmount ?? ''}
                 onChange={(e) => updateTx(tx.id, { paidAmount: parseNumber(e.target.value) ?? undefined })}
                 aria-label={`Confirmed paid amount for ${tx.reference || tx.payee || 'record'}`}
-                placeholder={tx.status === 'Partially paid' ? 'Required' : '—'}
+                placeholder={tx.status === 'Partially paid' ? 'Required' : 'â€”'}
                 disabled={tx.status !== 'Partially paid'}
               />
             </td>
@@ -540,14 +540,14 @@ function AnalystPanel({ state, findings, }: { state: WorkspaceState; findings: F
   return (
     <div className="panel-stack">
       <header className="content-header">
-        <div><p className="meta-label">AI analyst</p><h1>Ask only from the evidence</h1><p>Answers use this project’s records and show the evidence used. No live prices or external supplier data are invented.</p></div>
+        <div><p className="meta-label">AI analyst</p><h1>Ask only from the evidence</h1><p>Answers use this projectâ€™s records and show the evidence used. No live prices or external supplier data are invented.</p></div>
         <span className="status-pill info">{isRemoteAnalystConfigured() ? 'Gemini analyst' : 'Local deterministic analyst'}</span>
       </header>
       <div className="analyst-card">
         <div className="prompt-chips">{prompts.map((p) => <button key={p} onClick={() => setQuestion(p)}>{p}</button>)}</div>
         <form onSubmit={submit} className="analyst-form">
           <label className="sr-only" htmlFor="analyst-question">Question</label>
-          <input id="analyst-question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Ask a question about this project…" />
+          <input id="analyst-question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Ask a question about this projectâ€¦" />
           <button className="btn btn-primary" type="submit" disabled={loading || !question.trim()}>{loading ? <Loader2 size={16} className="spin" /> : <Send size={16} />} Ask</button>
         </form>
         {error && <div className="inline-warning" role="alert"><AlertTriangle size={18} /><p>{error}</p></div>}
@@ -589,7 +589,7 @@ function ReportPanel({ state, findings, estimate, actual, committed }: { state: 
         <div className="content-card report-summary">
           <p className="meta-label">Project intelligence summary</p>
           <h2>{state.project?.name}</h2>
-          <p className="report-meta">Generated {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} · {state.project?.location}</p>
+          <p className="report-meta">Generated {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} Â· {state.project?.location}</p>
           <dl className="report-stats"><div><dt>Budget</dt><dd className="num">{formatNaira(state.project?.budget ?? 0)}</dd></div><div><dt>Working estimate</dt><dd className="num">{formatNaira(estimate)}</dd></div><div><dt>Committed cost</dt><dd className="num">{formatNaira(committed)}</dd></div><div><dt>Actual recorded spend</dt><dd className="num">{formatNaira(actual)}</dd></div></dl>
           <h3>Records analysed</h3>
           <p>{state.documents.length} document(s), {state.boq.length} BOQ line(s), {state.quotes.length} quotation(s), {state.transactions.length} transaction(s), {state.progress.length} progress update(s).</p>
@@ -600,9 +600,9 @@ function ReportPanel({ state, findings, estimate, actual, committed }: { state: 
         </div>
         <div className="content-card export-card">
           <h2>Exports</h2>
-          <button className="export-btn" onClick={exportJson}><Download size={17} /><span><strong>Structured project data</strong><small>JSON · full workspace state</small></span></button>
-          <button className="export-btn" onClick={exportCsv}><Download size={17} /><span><strong>BOQ lines</strong><small>CSV · amounts and source references</small></span></button>
-          <button className="export-btn" onClick={exportFindingsCsv}><Download size={17} /><span><strong>Findings register</strong><small>CSV · evidence and status</small></span></button>
+          <button className="export-btn" onClick={exportJson}><Download size={17} /><span><strong>Structured project data</strong><small>JSON Â· full workspace state</small></span></button>
+          <button className="export-btn" onClick={exportCsv}><Download size={17} /><span><strong>BOQ lines</strong><small>CSV Â· amounts and source references</small></span></button>
+          <button className="export-btn" onClick={exportFindingsCsv}><Download size={17} /><span><strong>Findings register</strong><small>CSV Â· evidence and status</small></span></button>
           <button className="export-btn" onClick={() => window.print()}><Download size={17} /><span><strong>Project report</strong><small>PDF via browser print dialog</small></span></button>
           <p className="fine-print">Exports are the way to keep a copy of your work. Do not rely on temporary browser storage as permanent project storage.</p>
         </div>
@@ -620,3 +620,5 @@ function download(filename: string, contents: string, mime: string) {
   a.click()
   URL.revokeObjectURL(url)
 }
+
+

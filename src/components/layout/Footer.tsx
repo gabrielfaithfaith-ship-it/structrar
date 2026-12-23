@@ -13,11 +13,7 @@ export function Footer() {
           </Link>
           <p className="footer-tagline">{brand.tagline}</p>
           <p className="footer-contact-line">
-            {brand.contactEmail ? (
-              <a className="footer-email" href={`mailto:${brand.contactEmail}`}>{brand.contactEmail}</a>
-            ) : (
-              <Link className="footer-email" to="/contact">Contact the team</Link>
-            )}
+            <a className="footer-email" href={`mailto:${brand.contactEmail}`}>{brand.contactEmail}</a>
           </p>
         </div>
 

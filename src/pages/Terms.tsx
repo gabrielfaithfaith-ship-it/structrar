@@ -32,10 +32,10 @@ export function Terms() {
             <section id="service">
               <h2>Nature of the service</h2>
               <p>
-                The free workspace lets you create a project, add structured records, review calculations, inspect findings and export results. It is offered without an account or payment in the current build.
+                The workspace lets you create a project, add structured records, review calculations, inspect findings and export results.
               </p>
               <p>
-                Tailored access is handled by direct conversation through the contact page. No prices, subscriptions, trials or payment processing are presented or charged on this website.
+                Tailored access is handled by direct conversation through the contact page. No prices or online checkout are presented on this website.
               </p>
             </section>
 

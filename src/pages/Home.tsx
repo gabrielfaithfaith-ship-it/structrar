@@ -1,5 +1,5 @@
 ﻿import { Link } from 'react-router-dom'
-import { ArrowRight, FileText, Calculator, Scale, Route, MessageSquareText, ShieldCheck } from 'lucide-react'
+import { ArrowRight, FileText, Calculator, Scale, Route, MessageSquareText } from 'lucide-react'
 import { ProductPreview } from '../components/marketing/ProductPreview'
 import './home.css'
 
@@ -10,13 +10,12 @@ export function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="section-label">Construction intelligence</p>
-            <h1>Know what your building project actually requires, costs and risks.</h1>
-            <p className="hero-lead">Structrar turns BOQs, quotations, invoices and site updates into one evidence-led picture. Review the numbers, find inconsistencies and decide with clearer information.</p>
+            <h1>Understand your project's requirements, costs and risks.</h1>
+            <p className="hero-lead">Analyse construction documents, assess project costs, identify discrepancies and understand project risks with AI.</p>
             <div className="hero-actions">
               <Link to="/workspace" className="btn btn-primary">Start analysing <ArrowRight size={16} className="btn-arrow" /></Link>
-              <Link to="/platform" className="btn btn-secondary">See the platform</Link>
+              <Link to="/platform" className="btn btn-secondary">Explore the platform</Link>
             </div>
-            <p className="hero-note"><ShieldCheck size={15} /> No account required. Free project workspace available now.</p>
           </div>
           <div className="hero-visual">
             <div className="blueprint-grid" aria-hidden="true"><span /><span /><span /><span /><span /></div>
@@ -61,14 +60,14 @@ export function Home() {
           <div className="workflow-copy">
             <p className="section-label">How it works</p>
             <h2 className="section-heading">Start from the documents you already have.</h2>
-            <p className="section-lead">The free workspace works without sign-in. Begin with a single BOQ if that is all you have; the analysis reflects only the evidence available.</p>
+            <p className="section-lead">Begin with a single BOQ if that is all you have; the analysis reflects only the evidence available.</p>
             <Link to="/workspace" className="btn btn-secondary">Open the workspace <ArrowRight size={15} className="btn-arrow" /></Link>
           </div>
           <ol className="workflow-steps">
             <li><span>01</span><div><h3>Set the project context</h3><p>Add location, building type, stage and budget where known. Unknown fields can stay blank.</p></div></li>
             <li><span>02</span><div><h3>Upload or enter records</h3><p>Bring in a BOQ, quotation or invoice. Structured files can be read in the browser; other files are listed for manual review.</p></div></li>
-            <li><span>03</span><div><h3>Review the extraction</h3><p>Confirm uncertain values. Nothing is silently guessed or treated as verified before you review it.</p></div></li>
-            <li><span>04</span><div><h3>Inspect findings and export</h3><p>Review calculations, cost positions and evidence-linked flags. Export the data and report before leaving the session.</p></div></li>
+            <li><span>03</span><div><h3>Review the extraction</h3><p>Confirm uncertain values before any calculation is treated as final.</p></div></li>
+            <li><span>04</span><div><h3>Inspect findings and export</h3><p>Review calculations, cost positions and evidence-linked flags. Export the data and report.</p></div></li>
           </ol>
         </div>
       </section>
@@ -94,13 +93,13 @@ export function Home() {
 
       <section className="plans-teaser page-section">
         <div className="container plans-teaser-inner">
-          <div><p className="section-label">Plans and Subscription</p><h2 className="section-heading">Use the free experience for as long as it is useful.</h2><p className="section-lead">Start analysing without an account. Need more capacity, additional project needs or a tailored arrangement? Talk to our team about a plan shaped around your work.</p></div>
+          <div><p className="section-label">Plans and Subscription</p><h2 className="section-heading">Tailored access for the way your team works.</h2><p className="section-lead">Need more capacity, additional project needs or a tailored arrangement? Talk to our team about a plan shaped around your work.</p></div>
           <div className="plans-teaser-actions"><Link to="/plans" className="btn btn-primary">View Plans and Subscription <ArrowRight size={16} className="btn-arrow" /></Link><Link to="/contact" className="btn btn-secondary">Contact the team</Link></div>
         </div>
       </section>
 
       <section className="closing-cta ambient-hero">
-        <div className="container closing-inner"><div><p className="section-label">Get started</p><h2>Bring the numbers back into focus.</h2><p>Create a project and review your first document today.</p></div><Link to="/workspace" className="btn btn-primary">Start analysing <ArrowRight size={16} className="btn-arrow" /></Link></div>
+        <div className="container closing-inner"><div><p className="section-label">Get started</p><h2>Bring the numbers back into focus.</h2><p>Open the workspace and review your first document.</p></div><Link to="/workspace" className="btn btn-primary">Start analysing <ArrowRight size={16} className="btn-arrow" /></Link></div>
       </section>
     </div>
   )
