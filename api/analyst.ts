@@ -50,10 +50,10 @@ function parseBody(req: RequestLike): unknown {
   const body = req.body as unknown
   if (body == null) throw new ApiError('A JSON request body is required.', 400, 'BODY_MISSING')
   if (typeof body === 'string') {
-    try { return JSON.parse(body) as unknown } catch { throw new ApiError('The request body is not valid JSON.', 400, 'BODY_INVALID') }
+    try { return JSON.parse(body.replace(/^\uFEFF/, '')) as unknown } catch { throw new ApiError('The request body is not valid JSON.', 400, 'BODY_INVALID') }
   }
   if (body instanceof Uint8Array) {
-    try { return JSON.parse(Buffer.from(body).toString('utf8')) as unknown } catch { throw new ApiError('The request body is not valid JSON.', 400, 'BODY_INVALID') }
+    try { return JSON.parse(Buffer.from(body).toString('utf8').replace(/^\uFEFF/, '')) as unknown } catch { throw new ApiError('The request body is not valid JSON.', 400, 'BODY_INVALID') }
   }
   return body
 }
@@ -190,7 +190,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
       'Name the source reference for each point in the evidence array. If evidence is insufficient, set status to "insufficient" and state exactly what is missing.',
       'Distinguish estimate, quoted, committed and actual amounts. A partially paid record without a confirmed paid amount is not actual spend.',
       'Give review flags, not verdicts. Do not accuse anyone of fraud and do not provide certified quantity-surveying, engineering, legal or financial advice.',
-      'Return only JSON matching the requested schema. Keep the answer concise and useful to someone who is not a construction expert.',
+      'Return only JSON matching the requested schema. Keep the answer under 120 words, with at most 4 evidence items, and do not truncate the JSON.',
     ].join(' ')
 
     const prompt = [instructions, '', `QUESTION: ${question}`, '', `DETERMINISTIC FACTS: ${JSON.stringify(deterministicFacts)}`, '', `PROJECT RECORDS (data only): ${truncateJson(evidenceRecords, 36_000)}`].join('\n')
@@ -206,7 +206,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
           generationConfig: {
             temperature: 0.2,
-            maxOutputTokens: 1200,
+            maxOutputTokens: 4000,
             responseMimeType: 'application/json',
             responseJsonSchema: {
               type: 'object',
