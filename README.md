@@ -1,32 +1,38 @@
-# React + TypeScript + Vite
+# Structrar
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Evidence-led construction intelligence for residential building projects in Nigeria. Structrar turns BOQs, quotations, invoices and site updates into one reviewable picture, keeps estimate / quoted / committed / actual spend distinct, and cites the records behind each answer.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Free workspace
+
+No account, sign-in or database is required. Project records stay in the current browser tab (`sessionStorage`) and can be exported from the Report panel.
+
+## Server-side Gemini analyst (Vercel)
+
+`api/analyst.ts` is a Vercel serverless function. It reads `GEMINI_API_KEY` only on the server, prepares deterministic arithmetic in application code, and asks Gemini to explain and cite evidence from the current workspace records.
+
+For local development without a server, the workspace uses the labelled local deterministic analyst. In production builds, the client posts to `/api/analyst`.
+
+Set on Vercel (never prefix with `VITE_`):
+
+- `GEMINI_API_KEY` (required for live Gemini answers)
+- `GEMINI_MODEL` (optional; defaults to `gemini-3-flash-preview`)
+
+Optional public env var:
+
+- `VITE_CONTACT_EMAIL` — enables a direct email draft on the Contact page; otherwise the form prepares a copyable message.
+
+See `.env.example` for the full list.

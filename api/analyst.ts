@@ -130,7 +130,6 @@ function validateModelOutput(value: unknown): { text: string; evidence: string[]
 }
 
 export default async function handler(req: RequestLike, res: ResponseLike) {
-  let stage = 'start'
   try {
     if (req.method === 'OPTIONS') {
       res.statusCode = 204
@@ -145,10 +144,8 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     if (!key) throw new ApiError('Gemini is not configured on the server. Set GEMINI_API_KEY in Vercel project settings.', 503, 'GEMINI_KEY_MISSING')
     const model = (process.env.GEMINI_MODEL || 'gemini-3-flash-preview').trim()
 
-    stage = 'parse_body'
     const body = parseBody(req)
     if (!isRecord(body)) throw new ApiError('The request body must be an object.', 400, 'BODY_INVALID')
-    stage = 'validate'
     if (JSON.stringify(body).length > 1_000_000) throw new ApiError('The workspace records are too large for one question.', 413, 'PAYLOAD_TOO_LARGE')
 
     const question = typeof body.question === 'string' ? body.question.trim().slice(0, 1000) : ''
@@ -242,6 +239,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     if (payload.promptFeedback?.blockReason) throw new ApiError('The question was blocked before generation. Rephrase it without sensitive details.', 400, 'PROMPT_BLOCKED')
     const candidate = payload.candidates?.[0]
     if (candidate?.finishReason === 'SAFETY') throw new ApiError('The answer was blocked by safety checks. Rephrase the question.', 400, 'OUTPUT_BLOCKED')
+    if (candidate?.finishReason === 'MAX_TOKENS') throw new ApiError('The analyst answer was too long. Ask a narrower question.', 502, 'OUTPUT_TRUNCATED')
     const parts = candidate?.content?.parts ?? []
     const generated = parts.map((part) => (part.thought ? '' : (part.text ?? ''))).join('').trim() || parts.map((part) => part.text ?? '').join('').trim()
     if (!generated) throw new ApiError('Gemini returned an empty answer.', 502, 'OUTPUT_EMPTY')
@@ -249,21 +247,11 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     const cleaned = generated.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim()
     const jsonText = cleaned.startsWith('{') ? cleaned : (cleaned.match(/\{[\s\S]*\}/)?.[0] ?? cleaned)
     let parsed: unknown
-    try { parsed = JSON.parse(jsonText) as unknown } catch { throw new ApiError(`Gemini returned a non-JSON answer: ${jsonText.slice(0, 120)}`, 502, 'OUTPUT_INVALID') }
+    try { parsed = JSON.parse(jsonText) as unknown } catch { throw new ApiError('Gemini returned an invalid JSON answer.', 502, 'OUTPUT_INVALID') }
     const answer = validateModelOutput(parsed)
     send(res, 200, { ...answer, model })
   } catch (error) {
-    const apiErr = error as { status?: number; code?: string; message?: string }
-    if ((error instanceof ApiError) || (apiErr && typeof apiErr.status === 'number' && typeof apiErr.code === 'string')) {
-      send(res, apiErr.status as number, { error: apiErr.message || 'Request failed.', code: apiErr.code as string })
-      return
-    }
-    const message = error instanceof Error ? error.message : String(error)
-    if (/json|unexpected token|unterminated|invalid json/i.test(message)) {
-      send(res, 502, { error: `Analyst processing failed (${stage}): ${message.slice(0, 160)}`, code: 'BAD_JSON', stage })
-      return
-    }
-    const detail = error instanceof Error ? `${error.name}: ${error.message}` : String(error)
-    send(res, 500, { error: 'The analyst could not answer right now.', code: 'UNEXPECTED_ERROR', detail: detail.slice(0, 300), stage })
+    if (error instanceof ApiError) { send(res, error.status, { error: error.message, code: error.code }); return }
+    send(res, 500, { error: 'The analyst could not answer right now.', code: 'UNEXPECTED_ERROR' })
   }
 }
