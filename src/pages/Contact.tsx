@@ -45,7 +45,7 @@ export function Contact() {
   const [data, setData] = useState<FormData>(initial)
   const [errors, setErrors] = useState<Errors>({})
   const [submitting, setSubmitting] = useState(false)
-  const [status, setStatus] = useState<{ kind: 'success' | 'error'; text: string } | null>(null)
+  const [status, setStatus] = useState<{ kind: 'success' | 'error' | 'in-progress'; text: string } | null>(null)
 
   function onChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
     const { name, value } = event.target
@@ -73,8 +73,12 @@ export function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       })
-      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string }
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string; code?: string }
       if (!response.ok || !result.ok) {
+        if (result.code === 'CONTACT_IN_PROGRESS') {
+          setStatus({ kind: 'in-progress', text: `Online form delivery is in progress. Please email ${brand.contactEmail} directly for now.` })
+          return
+        }
         throw new Error(typeof result.error === 'string' && result.error.trim() ? result.error : 'Your message could not be delivered. Please try again.')
       }
       setData(initial)
@@ -131,6 +135,13 @@ export function Contact() {
               </div>
             ) : (
               <form onSubmit={onSubmit} noValidate>
+                {status?.kind === 'in-progress' && (
+                  <div className="contact-config-note" role="status">
+                    <strong>Contact delivery in progress.</strong>
+                    <p>{status.text}</p>
+                  </div>
+                )}
+
                 {status?.kind === 'error' && (
                   <div className="contact-config-note" role="alert">
                     <strong>Message not sent.</strong>
@@ -173,7 +184,7 @@ export function Contact() {
                 </div>
 
                 <div className="form-footer">
-                  <p className="form-note">Messages are delivered to {brand.contactEmail}.</p>
+                  <p className="form-note">Enquiries are handled at {brand.contactEmail}.</p>
                   <button type="submit" className="btn btn-primary" disabled={submitting}>
                     {submitting ? <><Loader2 size={16} className="spin" aria-hidden="true" /> Sending…</> : <>Send message <ArrowRight size={16} className="btn-arrow" aria-hidden="true" /></>}
                   </button>

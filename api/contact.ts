@@ -102,7 +102,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     const secure = process.env.SMTP_SECURE !== 'false'
 
     if (!smtpUser || !smtpPassword || !Number.isFinite(port)) {
-      throw new ContactError(503, 'CONTACT_NOT_CONFIGURED', `The contact service is not configured yet. Please email ${SUPPORT_EMAIL} directly.`)
+      throw new ContactError(503, 'CONTACT_IN_PROGRESS', `Contact delivery is in progress and online form submissions are not live yet. Please email ${SUPPORT_EMAIL} directly.`)
     }
 
     const lines = [
