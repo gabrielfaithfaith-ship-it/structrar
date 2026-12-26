@@ -1,4 +1,4 @@
-# Structrar
+﻿# Structrar
 
 Evidence-led construction intelligence for residential building projects in Nigeria. Structrar turns BOQs, quotations, invoices and site updates into one reviewable picture, keeps estimate / quoted / committed / actual spend distinct, and cites the records behind each answer.
 
@@ -33,6 +33,10 @@ Set on Vercel (never prefix with `VITE_`):
 
 Optional public env var:
 
-- `VITE_CONTACT_EMAIL` — enables a direct email draft on the Contact page; otherwise the form prepares a copyable message.
+- `CONTACT_TO_EMAIL` (optional server-only; defaults to `support@structrar.com`)
+- `EMAIL_FROM` (server-only sender address)
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD` (server-only SMTP credentials for the Contact form)
 
 See `.env.example` for the full list.
+
+
